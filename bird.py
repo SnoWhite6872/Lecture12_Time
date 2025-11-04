@@ -25,9 +25,10 @@ class Bird:
             self.image = load_image('bird_animation.png')
         self.frame = 0
         self.x, self.y = random.randint(100, 700), random.randint(300, 550)
+        self.dir = 0 #부엉이 이동 방향
 
     def draw(self):
-        if self.frame < 4:
+        if self.frame < 5:
             self.image.clip_draw(int(self.frame)*183, 168 *2, 183, 168, self.x, self.y, 20, 20)
         elif self.frame > 9:
             self.image.clip_draw((int(self.frame) -10) * 183, 0, 183, 168, self.x, self.y, 20, 20)
@@ -36,8 +37,12 @@ class Bird:
 
 
     def update(self):
-        self.x += FLY_SPEED_PPS * game_framework.frame_time #부엉이 이동 구현
+        self.x += self.dir*FLY_SPEED_PPS * game_framework.frame_time #부엉이 이동 구현
         self.frame = (self.frame + FRAMES_PER_SECOND * game_framework.frame_time) % 11 #부엉이 날개짓 프레임
+        if self.x < 10:
+            self.dir = -1
+        elif self.x > 790:
+            self.dir = 1
         pass
 
 
