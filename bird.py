@@ -27,8 +27,13 @@ class Bird:
         self.x, self.y = random.randint(100, 700), random.randint(300, 550)
 
     def draw(self):
-        self.image.clip_draw(int(self.frame)*183, 168, 183, 168, self.x, self.y, 20, 20)
-        pass
+        if self.frame < 4:
+            self.image.clip_draw(int(self.frame)*183, 168 *2, 183, 168, self.x, self.y, 20, 20)
+        elif self.frame > 9:
+            self.image.clip_draw((int(self.frame) -10) * 183, 0, 183, 168, self.x, self.y, 20, 20)
+        else:
+            self.image.clip_draw((int(self.frame)-5) * 183, 168, 183, 168, self.x, self.y, 20, 20)
+
 
     def update(self):
         self.x += FLY_SPEED_PPS * game_framework.frame_time #부엉이 이동 구현
