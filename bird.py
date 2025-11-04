@@ -4,12 +4,18 @@ import game_framework
 
 # 부엉이 나는 속도 30~50km/h 40km/h로 설정
 # 부엉이 날개짓 평균 1~2초에 한번 1초 기준
-# 부엉이 크기 평균 60~75cm 약 60cm로 설정
+# 부엉이 크기 몸길이 평균 60~75cm 약 60cm로 설정 1픽셀당 3cm 60cm -> 20픽셀
 PIXEL_PER_METER = (1.0 / 0.03)  #1픽셀 3cm
 FLY_SPEED_KMPH = 40.0
 FLY_SPEED_MPM = (FLY_SPEED_KMPH * 1000.0 / 60.0)
 FLY_SPEED_MPS = (FLY_SPEED_MPM / 60.0)
 FLY_SPEED_PPS = (FLY_SPEED_MPS * PIXEL_PER_METER)
+
+TIME_PER_ACTION = 1 # 부엉이 날개짓 1초에 한번
+ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
+FRAMES_PER_ACTION = 11
+FRAMES_PER_SECOND = FRAMES_PER_ACTION / ACTION_PER_TIME
+
 
 class Bird:
     image = None
@@ -21,12 +27,12 @@ class Bird:
         self.x, self.y = random.randint(100, 700), random.randint(300, 550)
 
     def draw(self):
-        self.image.draw(self.x, self.y)
+        self.image.clip_draw(int(self.frame)*183, 168, 183, 168, self.x, self.y, 20, 20)
         pass
 
     def update(self):
         self.x += FLY_SPEED_PPS * game_framework.frame_time #부엉이 이동 구현
-
+        self.frame = (self.frame + FRAMES_PER_SECOND * game_framework.frame_time) % 11 #부엉이 날개짓 프레임
         pass
 
 
