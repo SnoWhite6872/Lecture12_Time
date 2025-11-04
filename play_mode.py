@@ -34,6 +34,7 @@ def init():
 
 def update():
     game_world.update()
+    # 좋지 않은 피시 흉내
 
 def draw():
     clear_canvas()
