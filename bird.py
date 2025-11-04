@@ -4,7 +4,7 @@ import game_framework
 
 # 부엉이 나는 속도 30~50km/h 40km/h로 설정
 # 부엉이 날개짓 평균 1~2초에 한번 1초 기준
-# 부엉이 크기 몸길이 평균 60~75cm 약 60cm로 설정 1픽셀당 3cm 60cm -> 20픽셀
+# 부엉이 크기 몸길이 평균 60~75cm 약 60cm로 설정 1픽셀당 3cm 60cm -> 20픽셀 가로 몸길이 60cm 세로 몸 길이 30cm
 PIXEL_PER_METER = (1.0 / 0.03)  #1픽셀 3cm
 FLY_SPEED_KMPH = 40.0
 FLY_SPEED_MPM = (FLY_SPEED_KMPH * 1000.0 / 60.0)
@@ -30,18 +30,18 @@ class Bird:
     def draw(self):
         if self.dir == 1:
             if self.frame < 5:
-                self.image.clip_draw(int(self.frame)*183, 168 *2, 183, 168, self.x, self.y, 40, 20)
+                self.image.clip_draw(int(self.frame)*183, 168 *2, 183, 168, self.x, self.y, 20, 10)
             elif self.frame > 9:
-                self.image.clip_draw((int(self.frame) -10) * 183, 0, 183, 168, self.x, self.y, 40, 20)
+                self.image.clip_draw((int(self.frame) -10) * 183, 0, 183, 168, self.x, self.y, 20, 10)
             else:
-                self.image.clip_draw((int(self.frame)-5) * 183, 168, 183, 168, self.x, self.y, 40, 20)
+                self.image.clip_draw((int(self.frame)-5) * 183, 168, 183, 168, self.x, self.y, 20, 10)
         elif self.dir == -1:
             if self.frame <5:
-                self.image.clip_composite_draw(int(self.frame)*183, 168 *2, 183, 168, 0, 'h', self.x, self.y, 40, 20)
+                self.image.clip_composite_draw(int(self.frame)*183, 168 *2, 183, 168, 0, 'h', self.x, self.y, 20, 10)
             elif self.frame > 9:
-                self.image.clip_composite_draw((int(self.frame)-10) * 183, 0 * 2, 183, 168, 0, 'h', self.x, self.y, 40, 20)
+                self.image.clip_composite_draw((int(self.frame)-10) * 183, 0 * 2, 183, 168, 0, 'h', self.x, self.y, 20, 10)
             else:
-                self.image.clip_composite_draw((int(self.frame) - 5) * 183, 168 * 1, 183, 168, 0, 'h', self.x, self.y, 40, 20)
+                self.image.clip_composite_draw((int(self.frame) - 5) * 183, 168 * 1, 183, 168, 0, 'h', self.x, self.y, 20, 10)
 
 
     def update(self):
