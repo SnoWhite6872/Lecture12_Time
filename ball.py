@@ -8,7 +8,7 @@ GRAVITY = 9.81
 class Ball:
     image = None
 
-    def __init__(self, x = 400, y = 300, throwin_speed = 15, throwin_angle = 45):
+    def __init__(self, x = 400, y = 300, throwin_speed = 160, throwin_angle = 45):
         if Ball.image == None:
             Ball.image = load_image('ball21x21.png')
         self.x, self.y= x, y
